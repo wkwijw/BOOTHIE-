@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="boothie bow camera icon">
+  <defs>
+    <linearGradient id="bg" x1="48" y1="24" x2="460" y2="490" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8FB"/><stop offset="1" stop-color="#F2C8D9"/>
+    </linearGradient>
+    <linearGradient id="body" x1="128" y1="180" x2="390" y2="385" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFFDFE"/><stop offset="1" stop-color="#FCEAF1"/>
+    </linearGradient>
+    <linearGradient id="lens" x1="205" y1="205" x2="333" y2="338" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F6C4D7"/><stop offset="1" stop-color="#D982A5"/>
+    </linearGradient>
+    <filter id="shadow" x="50" y="70" width="412" height="390" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="13"/>
+    </filter>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="132" fill="url(#bg)"/>
+  <rect x="83" y="142" width="346" height="272" rx="66" fill="#B76F8C" opacity=".18" filter="url(#shadow)"/>
+  <path d="M124 186c0-22 18-40 40-40h49l29-37c8-10 20-16 33-16h30c13 0 25 6 33 16l29 37h21c22 0 40 18 40 40v174c0 22-18 40-40 40H164c-22 0-40-18-40-40V186Z" fill="url(#body)" stroke="#98536F" stroke-width="15" stroke-linejoin="round"/>
+  <circle cx="270" cy="277" r="83" fill="url(#lens)" stroke="#98536F" stroke-width="14"/>
+  <circle cx="270" cy="277" r="49" fill="#FFF8FB" opacity=".86"/>
+  <circle cx="270" cy="277" r="25" fill="#E7A4BD"/>
+  <circle cx="371" cy="202" r="13" fill="#E7A4BD" stroke="#98536F" stroke-width="7"/>
+  <path d="M186 104c-39-31-67-28-75-8-8 19 13 44 67 51 24 3 36-12 8-43Z" fill="#E7A4BD" stroke="#98536F" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M203 104c39-31 67-28 75-8 8 19-13 44-67 51-24 3-36-12-8-43Z" fill="#F4C8D9" stroke="#98536F" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="196" cy="121" r="17" fill="#F7DCE7" stroke="#98536F" stroke-width="9"/>
+  <path d="M399 105l8 18 18 8-18 8-8 18-8-18-18-8 18-8 8-18Z" fill="#FFFDFE" stroke="#D98EAA" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M106 309l6 14 14 6-14 6-6 14-6-14-14-6 14-6 6-14Z" fill="#FFFDFE" stroke="#D98EAA" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M270 358c-19-17-42-32-42-51 0-14 11-24 25-24 8 0 14 4 17 11 4-7 10-11 18-11 14 0 25 10 25 24 0 19-24 35-43 51Z" fill="#E7A4BD" stroke="#98536F" stroke-width="7" stroke-linejoin="round"/>
+</svg>
