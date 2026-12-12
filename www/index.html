@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff7fa">
+  <meta name="description" content="boothie — a little place for your favourite memories.">
+  <link rel="icon" type="image/svg+xml" href="assets/boothie-icon.svg">
+  <title>boothie ♡</title>
+  <style>
+    :root{--pink:#e7a4bd;--pink2:#f7dce7;--deep:#96536e;--ink:#493943;--muted:#987e8b;--paper:#fffafd;--line:#f0dce5;--shadow:0 12px 30px #a55c7818}
+    *{box-sizing:border-box}html{background:#fff7fa}body{margin:0;background:linear-gradient(145deg,#fff 0%,#fff6f9 55%,#fff0f5 100%);color:var(--ink);font:15px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}button,input,select{font:inherit}button{border:1px solid var(--line);border-radius:15px;background:#fff;color:var(--ink);padding:10px 13px;min-height:42px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.98)}button:disabled{opacity:.42;cursor:not-allowed}.primary{background:linear-gradient(135deg,#e7a4bd,#f6d9e5);border:0;color:#573747;font-weight:750;box-shadow:0 5px 14px #d995b222}.quiet{background:#fff8fb}.danger{color:#a94460}.tiny{font-size:12px;padding:7px 9px;min-height:34px}
+    #app{max-width:680px;margin:0 auto;padding:env(safe-area-inset-top) 15px calc(26px + env(safe-area-inset-bottom))}header{height:60px;display:flex;justify-content:space-between;align-items:center;gap:10px}.brand,h1,h2{font-family:Georgia,"Times New Roman",serif;color:var(--deep)}.brand{font-size:25px;letter-spacing:.3px}.screen{display:none;animation:enter .22s ease}.screen.active{display:block}@keyframes enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}h1{font-size:40px;line-height:1.05;margin:12px 0}h2{font-size:28px;margin:10px 0 4px}.sub,.muted{color:var(--muted)}.sub{margin:3px 0 17px}.hero{text-align:center;padding:6vh 5px 4vh}.logo{width:154px;height:154px;display:grid;place-items:center;margin:15px auto 22px;border-radius:42px;background:radial-gradient(circle at 28% 20%,#fff 0 12%,transparent 13%),linear-gradient(145deg,#fff1f6,#f3cbdc);box-shadow:inset 0 0 0 7px #fff,0 16px 40px #b96d8c22}.logo img{width:95px;height:95px}.dedication{font:italic 17px Georgia;color:#a66c83}.tile,.card{background:#fff;border:1px solid var(--line);border-radius:21px;padding:13px;box-shadow:var(--shadow)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{text-align:left;min-width:0}.art{height:104px;border-radius:15px;background:linear-gradient(140deg,#fff5f8,#f4dce7);display:grid;place-items:center;font-size:43px}.tile b{display:block;margin-top:8px}.tile small{display:block;color:var(--muted);margin-top:2px}.field{margin:13px 0}.field label{display:block;font-size:13px;font-weight:650;color:#987e8b;margin-bottom:6px}.field input:not([type=range]),.field select,#filename{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:12px;background:#fffafd;color:var(--ink)}.field input[type=range]{width:100%;accent-color:#d88eaa}.row,.chips,.swatches{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.chip{border-radius:30px;padding:8px 12px;min-height:37px}.selected{background:#f8e1ea;border-color:#d994af}.swatch{width:31px;height:31px;min-height:31px;padding:0;border-radius:50%}.swatch.selected{outline:2px solid var(--deep);outline-offset:2px}.nav{display:flex;gap:8px;margin:16px 0}.nav button{flex:1}.camera{position:relative;background:#211b20;border-radius:23px;overflow:hidden;aspect-ratio:3/4;max-height:68vh;display:grid;place-items:center;box-shadow:var(--shadow)}.camera video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}.camera video.rear{transform:none}.countdown{position:absolute;color:white;font-size:78px;font-weight:900;text-shadow:0 3px 20px #000}.flash-layer{position:absolute;inset:0;background:white;opacity:0;pointer-events:none}.flash-layer.fire{animation:flash .35s}@keyframes flash{0%{opacity:0}20%{opacity:.95}100%{opacity:0}}.thumbs{display:flex;gap:7px;overflow:auto;margin:10px 0}.thumbs img{width:59px;height:75px;object-fit:cover;border-radius:9px;border:2px solid white;box-shadow:0 2px 8px #0001}.stage{background:#f4e7ed;border-radius:20px;padding:10px;display:grid;place-items:center;overflow:hidden}.stage canvas{display:block;max-width:100%;max-height:56vh;width:auto;height:auto;box-shadow:0 8px 25px #60405024;touch-action:none}.stickers{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}.stickers button{font-size:23px;line-height:1.1;padding:7px 0;min-width:0;background:#fff5f8}.stickers button:focus{outline:2px solid var(--pink);outline-offset:1px}.tools{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.tools button{padding:8px 4px}.item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}.item:last-child{border:0}.item img{width:72px;height:88px;object-fit:cover;border-radius:10px;background:#fff4f8}.item>div{flex:1;min-width:0}.item p{font-size:12px;margin:3px 0 7px;color:var(--muted)}.toast{position:fixed;z-index:30;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);max-width:calc(100vw - 35px);background:#553a49;color:white;border-radius:30px;padding:10px 16px;box-shadow:0 7px 25px #0002;text-align:center}.hidden{display:none!important}.muted-note{font-size:12px;color:var(--muted);line-height:1.4}.empty{text-align:center;padding:26px 12px;color:var(--muted)}.lock{max-width:360px;margin:12vh auto;text-align:center}.lock .card{padding:22px}.badge-note{display:inline-block;padding:5px 10px;border-radius:30px;background:#fff0f5;color:#9a6078;font-size:12px}.section-title{display:flex;align-items:center;justify-content:space-between;gap:10px}.photo-card{overflow:hidden}.photo-card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:13px;display:block}.photo-card .row{margin-top:7px}.footer-note{text-align:center;font-size:12px;color:#a78c98;margin:22px 0 4px}
+    @media(min-width:560px){.hero{padding-top:7vh}.grid{gap:14px}.art{height:125px}.stickers{grid-template-columns:repeat(10,minmax(0,1fr))}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+<main id="app">
+  <header><button id="homeBtn" aria-label="Home">⌂</button><div class="brand">boothie ♡</div><button id="settingsBtn" aria-label="Settings">⚙</button></header>
+
+  <section id="intro" class="screen active">
+    <div class="hero">
+      <div class="logo"><img src="assets/boothie-icon.svg" alt="boothie bow camera icon"></div>
+      <h1>boothie</h1>
+      <p class="dedication" id="dedication">A little place for your favourite memories ♡</p>
+      <p class="sub">Little moments, lovely prints.</p>
+      <button class="primary" id="startBtn">Open the curtains ✿</button>
+    </div>
+    <p class="footer-note">made of little moments & lots of pink</p>
+  </section>
+
+  <section id="booths" class="screen">
+    <h2>Choose your booth</h2><p class="sub">Pick a little world for your photos.</p>
+    <div class="grid" id="boothGrid"></div>
+    <div class="nav"><button data-go="intro">Back home</button></div>
+  </section>
+
+  <section id="setup" class="screen">
+    <h2>Make it yours</h2><p class="sub" id="boothName"></p>
+    <div class="card">
+      <div class="field"><label>Photos · 1 to 10</label><div class="row"><button id="minusBtn">−</button><b id="countLabel" style="text-align:center;align-self:center">4</b><button id="plusBtn">+</button></div></div>
+      <div class="field"><label>Countdown</label><div class="chips" id="timerChoices"></div></div>
+      <div class="field"><label>Capture mode</label><div class="chips" id="modeChoices"></div></div>
+      <div class="field"><label>Print layout</label><select id="layoutSelect"></select></div>
+      <div class="field"><label>Paper colour</label><div class="swatches" id="paperChoices"></div></div>
+    </div>
+    <div class="nav"><button data-go="booths">Back</button><button class="primary" id="enterBtn">Enter booth →</button></div>
+  </section>
+
+  <section id="camera" class="screen">
+    <h2 id="cameraTitle">Inside the booth</h2><p class="sub" id="progress">Camera preview</p>
+    <div class="camera"><video id="video" autoplay playsinline muted></video><div id="countdownNumber" class="countdown hidden"></div><div class="flash-layer" id="flashLayer"></div></div>
+    <div class="row" style="margin:10px 0"><button id="flipBtn">⇄ Flip</button><button id="mirrorBtn">Mirror ✓</button><button id="flashBtn">⚡ Flash</button></div>
+    <button class="primary" id="shutterBtn" style="width:100%">● Capture</button>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="row"><button id="importPhotosBtn">＋ Add photos</button><input type="file" id="photoImport" accept="image/*" multiple class="hidden"></div>
+    <div class="nav"><button id="retakeBtn">Retake all</button><button class="primary" id="reviewBtn" disabled>Review →</button></div>
+    <p class="muted-note">Camera access is used only while the booth is open. Photos are saved on this device when you save a project.</p>
+  </section>
+
+  <section id="reviewScreen" class="screen">
+    <h2>Your moments</h2><p class="sub">Move photos into the order you like.</p>
+    <div class="grid" id="reviewGrid"></div>
+    <div class="nav"><button id="backCameraBtn">Retake</button><button class="primary" id="editBtn">Edit print →</button></div>
+  </section>
+
+  <section id="editor" class="screen">
+    <div class="section-title"><div><h2>Little editing studio</h2><p class="sub">Tap a sticker, then drag it where you like.</p></div><span class="badge-note">50 stickers ♡</span></div>
+    <div class="stage"><canvas id="editCanvas" width="900" height="1400" aria-label="Editable photobooth print"></canvas></div>
+    <div class="card" style="margin-top:12px">
+      <div class="field"><label>Layout</label><select id="editLayout"></select></div>
+      <div class="field"><label>Filter</label><select id="filterSelect"></select></div>
+      <div class="field"><label>Caption</label><input id="captionInput" maxlength="80" placeholder="A little memory..." autocomplete="off"></div>
+      <div class="field"><label>50 cute stickers · tap to add ♡</label><div class="stickers" id="stickerGrid"></div></div>
+      <div class="field"><label>Selected sticker</label><div class="tools"><button id="smallerBtn">− Size</button><button id="biggerBtn">+ Size</button><button id="rotateBtn">↻ Turn</button><button id="deleteStickerBtn" class="danger">Delete</button></div><div class="tools" style="margin-top:7px"><button id="leftBtn">←</button><button id="upBtn">↑</button><button id="downBtn">↓</button><button id="rightBtn">→</button></div></div>
+      <div class="field"><label>Brightness</label><input type="range" id="brightnessInput" min="50" max="150" value="100"></div>
+      <div class="field"><label>Saturation</label><input type="range" id="saturationInput" min="0" max="200" value="100"></div>
+      <div class="row"><button id="undoBtn">↶ Undo</button><button id="redoBtn">↷ Redo</button></div>
+    </div>
+    <div class="nav"><button id="backReviewBtn">Back</button><button class="primary" id="finishBtn">Print preview →</button></div>
+  </section>
+
+  <section id="export" class="screen">
+    <h2>Fresh from the booth ♡</h2><p class="sub">Your print is ready.</p>
+    <div class="stage"><canvas id="finalCanvas" width="900" height="1400"></canvas></div>
+    <div class="card" style="margin-top:12px">
+      <div class="field"><label>File name</label><input id="filenameInput" value="boothie-memory" maxlength="50"></div>
+      <div class="row"><button class="primary" id="savePngBtn">Save PNG</button><button id="saveJpgBtn">Save JPG</button></div>
+      <div class="row" style="margin-top:8px"><button id="shareBtn">Share</button><button id="printBtn">Print</button></div>
+      <button id="saveProjectBtn" style="width:100%;margin-top:8px">♡ Save editable project</button>
+    </div>
+    <div class="nav"><button id="anotherBtn">Another session</button><button class="primary" id="openGalleryBtn">My gallery ♡</button></div>
+  </section>
+
+  <section id="gallery" class="screen">
+    <h2>Memory gallery</h2><p class="sub">Your saved prints live here on this phone.</p>
+    <div class="row"><button id="backupBtn">Export backup</button><button id="restoreBtn">Restore backup</button><input type="file" id="backupFile" accept="application/json" class="hidden"></div>
+    <div class="card" id="galleryList" style="margin-top:12px"></div>
+    <div class="nav"><button data-go="booths">New session</button><button data-go="intro">Home</button></div>
+  </section>
+
+  <section id="settingsScreen" class="screen">
+    <h2>Little settings</h2>
+    <div class="card">
+      <div class="field"><label>Opening dedication</label><input id="dedicationInput" value="A little place for your favourite memories ♡" maxlength="100"></div>
+      <div class="row"><button id="soundBtn">Sound: On</button><button id="hapticsBtn">Haptics: On</button></div>
+      <div class="field"><label>Optional app PIN · basic privacy lock</label><div class="row"><button id="setPinBtn">Set / change PIN</button><button id="removePinBtn">Remove PIN</button></div><p class="muted-note">This is a simple local screen lock, not secure encryption. Anyone with access to app storage may be able to remove it.</p></div>
+      <button id="clearGalleryBtn" class="danger">Delete all saved projects</button>
+    </div>
+    <p class="sub">Photos and projects stay on this device. Export a backup before uninstalling or changing phones.</p>
+    <button data-go="intro">Back home</button>
+  </section>
+
+  <section id="lockScreen" class="screen">
+    <div class="lock"><div class="logo"><img src="assets/boothie-icon.svg" alt=""></div><h2>boothie is locked ♡</h2><div class="card"><p class="sub">Enter your PIN to open your memories.</p><input id="unlockPin" type="password" inputmode="numeric" maxlength="8" placeholder="4–8 digit PIN"><button class="primary" id="unlockBtn" style="width:100%;margin-top:10px">Unlock</button><p id="lockError" class="muted-note"></p></div></div>
+  </section>
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</main>
+<script>
+(()=>{
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const BOOTHS=[
+    {name:'Classic Booth',emoji:'🎞️',desc:'Timeless photo strips'},
+    {name:'Flower Booth',emoji:'🌷',desc:'Petals, ribbons and blush'},
+    {name:'Retro Film Booth',emoji:'📸',desc:'Warm analogue memories'},
+    {name:'Polaroid Booth',emoji:'📷',desc:'Instant, clean borders'},
+    {name:'Y2K Flash Booth',emoji:'💿',desc:'Glossy playful nostalgia'},
+    {name:'Minimal Studio',emoji:'🤍',desc:'Quiet and minimal'}
+  ];
+  const LAYOUTS=['Classic strip','Long strip','Double strip','Horizontal strip','2 × 2 grid','2 × 3 grid','2 × 4 grid','2 × 5 grid','Polaroid stack','Film negative','Scrapbook collage','Postcard','Square card','Contact sheet'];
+  const FILTERS=['Original','Soft','Dreamy','Vintage','Warm','Cool','Black & white','Sepia','Flash','Fade','Rose','Matte','Golden','Night','High contrast'];
+  const FILTER_CSS=['none','brightness(1.04) saturate(.86)','brightness(1.08) saturate(.82) sepia(.08)','sepia(.35)','sepia(.18) saturate(1.2)','hue-rotate(12deg) saturate(.85)','grayscale(1)','sepia(.8)','contrast(1.18) brightness(1.1)','contrast(.85) saturate(.8)','hue-rotate(325deg)','contrast(.9) brightness(1.05)','sepia(.22) saturate(1.3)','brightness(.82) contrast(1.2)','contrast(1.35)'];
+  // Original emoji combinations and kawaii motifs: 50 sticker choices.
+  const STICKERS=['🐱','🐈','🐈‍⬛','😺','😸','😻','😽','🐾','🐱🎀','🐈🌸','🎀','🎀✨','🩷🎀','🤍🎀','🩰','👑','🪞','💌','🤍','🩷','💗','💕','💖','💘','💝','💞','🌷','🌸','🌼','🌻','🌹','🪻','🦋','🌺','⭐','🌟','✨','🌙','☁️','🫧','🐰','🐻','🐼','🐥','🐸','🍓','🍒','🍰','🧁','🍡'];
+  const PAPERS=['#fffafd','#fff0f5','#fce4ec','#fff4e8','#f4efff','#f2f7f3','#ffffff','#f5e8dc','#e9e4df','#29252b'];
+  const DB_NAME='boothie-memory-db',DB_VERSION=1,STORE='projects';
+  const s={booth:1,count:4,timer:3,mode:'Auto',layout:LAYOUTS[0],paper:PAPERS[0],photos:[],stream:null,front:true,mirror:true,stickers:[],selected:-1,filter:0,caption:'',brightness:100,saturation:100,gallery:[],sound:true,haptics:true,flash:false,captureBusy:false,captureToken:0,undo:[],redo:[],db:null};
+  let toastTimer=null;
+
+  function message(text){$('toast').textContent=text;$('toast').classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.add('hidden'),2500)}
+  function sleep(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+  function tone(frequency=650){if(!s.sound)return;try{const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;const ctx=new Ctx(),osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=frequency;gain.gain.value=.035;osc.connect(gain);gain.connect(ctx.destination);osc.start();gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.11);osc.stop(ctx.currentTime+.11);osc.onended=()=>ctx.close()}catch(_){}}
+  function buzz(){if(s.haptics&&navigator.vibrate)navigator.vibrate(18)}
+  function switchScreen(id){const current=document.querySelector('.screen.active');if(current&&current.id==='camera'&&id!=='camera')stopCamera();document.querySelectorAll('.screen').forEach(el=>el.classList.toggle('active',el.id===id));if(id==='gallery')renderGallery();if(id==='editor')renderPrint($('editCanvas')).catch(()=>message('Could not draw the print.'));if(id==='export')renderPrint($('finalCanvas')).catch(()=>message('Could not draw the print.'));if(id==='camera')startCamera()}
+
+  // IndexedDB keeps full-resolution projects out of the small localStorage quota.
+  function openDB(){return new Promise((resolve,reject)=>{if(!('indexedDB'in window)){reject(new Error('IndexedDB unavailable'));return}const req=indexedDB.open(DB_NAME,DB_VERSION);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(STORE))db.createObjectStore(STORE,{keyPath:'id'})};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Could not open project storage'))})}
+  function dbRequest(mode,action,value){return new Promise((resolve,reject)=>{const tx=s.db.transaction(STORE,mode),store=tx.objectStore(STORE);let req;if(action==='all')req=store.getAll();else if(action==='put')req=store.put(value);else if(action==='delete')req=store.delete(value);else if(action==='clear')req=store.clear();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Storage request failed'));tx.onabort=()=>reject(tx.error||new Error('Storage transaction failed'))})}
+  function saveSettings(){try{localStorage.setItem('boothie-settings',JSON.stringify({sound:s.sound,haptics:s.haptics,dedication:$('dedicationInput').value,pinHash:localStorage.getItem('boothie-pin-hash')||''}))}catch(_){message('Could not save settings on this device.') }}
+  function loadSettings(){try{const d=JSON.parse(localStorage.getItem('boothie-settings')||'{}');s.sound=d.sound!==false;s.haptics=d.haptics!==false;if(d.dedication){$('dedication').textContent=d.dedication;$('dedicationInput').value=d.dedication}}catch(_){}}
+  function fillSelect(id,items,selected){$(id).innerHTML=items.map(v=>`<option value="${escapeHtml(v)}" ${v===selected?'selected':''}>${escapeHtml(v)}</option>`).join('')}
+  function escapeHtml(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+
+  function renderBooths(){$('boothGrid').innerHTML=BOOTHS.map((b,i)=>`<button class="tile" data-booth="${i}"><div class="art">${b.emoji}</div><b>${b.name}</b><small>${b.desc}</small></button>`).join('');$('boothGrid').querySelectorAll('[data-booth]').forEach(btn=>btn.addEventListener('click',()=>{s.booth=Number(btn
